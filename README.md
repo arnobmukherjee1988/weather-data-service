@@ -15,8 +15,8 @@ Fetch hourly historical and forecast weather data from multiple sources, automat
 ### 1️⃣ **Option A: Python Package** (Recommended for developers)
 
 ```bash
-# Install
-pip install weather-service
+# Install directly from GitHub
+pip install git+https://github.com/arnobmukherjee1988/weather-data-service.git
 
 # Use in Python
 from weather_service import run_pipeline
@@ -113,11 +113,11 @@ export HDF5_DIR=$(brew --prefix hdf5)
 ### Python Package
 
 ```bash
-# Stable release from PyPI (coming soon)
-pip install weather-service
+# Install directly from GitHub
+pip install git+https://github.com/arnobmukherjee1988/weather-data-service.git
 
 # With REST API support
-pip install "weather-service[api]"
+pip install "git+https://github.com/arnobmukherjee1988/weather-data-service.git#egg=weather-data-service[api]"
 
 # Development installation (from source)
 git clone https://github.com/arnobmukherjee1988/weather-data-service.git
