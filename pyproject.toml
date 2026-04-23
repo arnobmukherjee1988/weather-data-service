@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weather-data-service"
+version = "1.0.0"
+description = "Harmonised weather data pipeline for fetching, merging, and visualising historical and forecast data across Nordic and European locations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Arnob Mukherjee", email = "arnobmukherjee1988@gmail.com"}
+]
+keywords = ["weather", "forecast", "Nordic", "open-meteo", "SMHI", "climate", "data-pipeline"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "requests>=2.32.5,<3.0.0",
+    "pandas>=2.0.0,<3.0.0",
+    "numpy>=2.0.0,<3.0.0",
+    "pyyaml>=6.0.0,<7.0.0",
+    "python-dateutil>=2.9.0,<3.0.0",
+    "plotly>=5.18.0,<6.0.0",
+    "scipy>=1.11.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.105.0,<1.0.0",
+    "uvicorn[standard]>=0.24.0,<1.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+]
+dashboard = [
+    "dash>=2.14.0,<3.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/arnobmukherjee1988/weather-data-service"
+Documentation = "https://github.com/arnobmukherjee1988/weather-data-service#readme"
+Repository = "https://github.com/arnobmukherjee1988/weather-data-service.git"
+"Bug Tracker" = "https://github.com/arnobmukherjee1988/weather-data-service/issues"
+
+[tool.setuptools]
+packages = ["src", "src.adapters"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,45 @@
+# config.yaml
+# -----------
+# Runtime configuration for the weather service framework.
+
+# --- Site definition ---------------------------------------------------------
+# Define locations to fetch weather data for (any geographic coordinates)
+# Example sites shown below; replace with your own locations
+
+sites:
+  # Example 1: Stockholm
+  - id: "stockholm"             # Any identifier (site_id) you choose
+    lat: 59.3293                # Latitude  (WGS84 decimal degrees)
+    lon: 18.0686                # Longitude (WGS84 decimal degrees)
+
+  # Example 2: Oslo
+  - id: "oslo"
+    lat: 59.9139
+    lon: 10.7522
+
+  # You can add more sites, use any naming convention: "my-farm", "station-1", "london", etc.
+  # - id: "my-weather-station"
+  #   lat: 51.5074
+  #   lon: -0.1278
+
+# --- Historical data range ---------------------------------------------------
+# Specify the date range for historical data to fetch.
+# end_date can be "today" for the current date.
+historical:
+  start_date: "2020-01-01"
+  end_date:   "today"
+
+# --- Forecast settings -------------------------------------------------------
+forecast:
+  horizon_days: 7
+  staleness_threshold_hours: 6
+
+# --- Source preferences ------------------------------------------------------
+sources:
+  open_meteo:  true
+  met_norway:  true
+  mesan:       true
+
+# --- Output ------------------------------------------------------------------
+output:
+  directory: "./data"

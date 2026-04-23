@@ -1,0 +1,34 @@
+# Weather Data Service — Python dependencies
+# Install with: pip install -r requirements.txt
+#
+# System-level prerequisites (install via Homebrew on macOS before pip install):
+#   brew install eccodes hdf5 netcdf pkg-config
+#
+# Tested on: Python 3.12.2, macOS (ARM64)
+# Specifier convention: >=installed_version,<next_major
+
+# --- Core HTTP & async ---
+requests>=2.32.5,<3.0.0
+aiohttp>=3.13.3,<4.0.0
+
+# --- REST API (optional for api.py) ---
+fastapi>=0.105.0,<1.0.0
+uvicorn>=0.24.0,<1.0.0
+pydantic>=2.0.0,<3.0.0
+
+# --- Visualizations ---
+plotly>=5.18.0,<6.0.0
+
+# --- Data handling ---
+pandas>=2.3.3,<3.0.0
+numpy>=2.1.3,<3.0.0
+
+# --- Config ---
+pyyaml>=6.0.0,<7.0.0
+
+# --- GRIB / MESAN (retained for future GRIB-based sources) ---
+cfgrib>=0.9.15,<1.0.0
+eccodes>=2.45.0,<3.0.0
+
+# --- Utilities ---
+python-dateutil>=2.9.0,<3.0.0

@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.yml — Weather Data Service
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Usage:
+#   Build and run once:       docker compose up --build
+#   Run in background:        docker compose up -d --build
+#   Run on a schedule:        use a cron job or scheduler that calls:
+#                               docker compose run --rm weather-service
+#   View logs:                docker compose logs -f
+#   Stop:                     docker compose down
+#
+# Volumes:
+#   ./config  → /app/config   Config is mounted so you can edit sites/dates
+#                             without rebuilding the image.
+#   ./data    → /app/data     Output CSVs persist on your host between runs.
+#   ./plots   → /app/plots    Plot outputs persist on your host.
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  weather-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+
+    image: weather-data-service:latest
+
+    container_name: weather-service
+
+    # Override the default config path via environment variable if needed
+    environment:
+      - CONFIG_PATH=config/config.yaml
+
+    volumes:
+      # Config — edit on host, picked up immediately (no rebuild needed)
+      - ./config:/app/config:ro
+
+      # Output data — persists between container runs
+      - ./data:/app/data
+
+      # Plots — persists between container runs
+      - ./plots:/app/plots
+
+    # Restart policy: useful if running as a long-lived service
+    # Set to "no" if you prefer to run it as a one-shot job via cron
+    restart: "no"
+
+    # Resource limits (adjust to your host)
+    deploy:
+      resources:
+        limits:
+          memory: 1g
