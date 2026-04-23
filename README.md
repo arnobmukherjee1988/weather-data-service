@@ -422,4 +422,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-**Built with ❤️ for the Nordic energy community.**
+[//]: <> (**Built with ❤️ for the Nordic energy community.**)
